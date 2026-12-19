@@ -1,0 +1,229 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<defs>
+  <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="160%">
+    <feDropShadow dx="0" dy="10" stdDeviation="18" flood-color="#463418" flood-opacity="0.10"/>
+  </filter>
+  <filter id="drawerShadow" x="-30%" y="-10%" width="160%" height="130%">
+    <feDropShadow dx="-20" dy="0" stdDeviation="30" flood-color="#140e07" flood-opacity="0.28"/>
+  </filter>
+  <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#e9d7b0"/><stop offset="1" stop-color="#c19a5b"/>
+  </linearGradient>
+  <linearGradient id="primaryBtn" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#d7b579"/><stop offset="1" stop-color="#c19a5b"/>
+  </linearGradient>
+  <linearGradient id="sidebarGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#30261a"/><stop offset="1" stop-color="#221a11"/>
+  </linearGradient>
+  <radialGradient id="goldGlow" cx="0.95" cy="0" r="0.7">
+    <stop offset="0" stop-color="#e9ce9a" stop-opacity="0.35"/><stop offset="1" stop-color="#e9ce9a" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="heatBack" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#231b13"/><stop offset="1" stop-color="#19130d"/>
+  </linearGradient>
+  <linearGradient id="heatBar" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#e9d7b0"/><stop offset="0.55" stop-color="#e08a3c"/><stop offset="1" stop-color="#c0392b"/>
+  </linearGradient>
+</defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#f5f0e6" stroke="none" stroke-width="1" opacity="1" />
+<rect x="0" y="0" width="264" height="1000" rx="0" fill="url(#sidebarGrad)" stroke="none" stroke-width="1" opacity="1" /><rect x="18" y="20" width="46" height="46" rx="15" fill="url(#goldGrad)" stroke="none" stroke-width="1" opacity="1" /><text x="41" y="51" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#2b2218" text-anchor="middle" opacity="1">AB</text><text x="76" y="42" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#fff8eb" text-anchor="start" opacity="1">Autell Barsky</text><text x="76" y="60" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="rgba(244,236,221,0.5)" text-anchor="start" opacity="1" letter-spacing="1.2">АДМИН-ПАНЕЛЬ</text><rect x="25" y="123" width="7" height="7" rx="2" fill="none" stroke="rgba(244,236,221,0.72)" stroke-width="1.6"/><rect x="34" y="123" width="7" height="7" rx="2" fill="none" stroke="rgba(244,236,221,0.72)" stroke-width="1.6"/><rect x="25" y="132" width="7" height="7" rx="2" fill="none" stroke="rgba(244,236,221,0.72)" stroke-width="1.6"/><rect x="34" y="132" width="7" height="7" rx="2" fill="none" stroke="rgba(244,236,221,0.72)" stroke-width="1.6"/><text x="60" y="136" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600" fill="rgba(244,236,221,0.72)" text-anchor="start" opacity="1">Обзор</text><rect x="16" y="162" width="232" height="46" rx="13" fill="rgba(233,215,176,0.16)" stroke="rgba(233,215,176,0.22)" stroke-width="1" opacity="1" /><rect x="23" y="178" width="18" height="14" rx="3" fill="none" stroke="#f8e7c4" stroke-width="1.6"/><path d="M23 180 L32 187 L41 180" fill="none" stroke="#f8e7c4" stroke-width="1.6"/><text x="60" y="190" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="800" fill="#f8e7c4" text-anchor="start" opacity="1">Заявки</text><rect x="198" y="172" width="36" height="26" rx="13" fill="rgba(255,255,255,0.1)" stroke="none" stroke-width="1" opacity="1" /><text x="216" y="189" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#f8e7c4" text-anchor="middle" opacity="1">10</text><path d="M32 229 l3 6 6 1 -4.5 4.5 1 6 -5.5-3 -5.5 3 1-6 -4.5-4.5 6-1z" fill="none" stroke="rgba(244,236,221,0.72)" stroke-width="1.6"/><text x="60" y="244" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="600" fill="rgba(244,236,221,0.72)" text-anchor="start" opacity="1">Услуги</text><rect x="198" y="226" width="36" height="26" rx="13" fill="rgba(255,255,255,0.1)" stroke="none" stroke-width="1" opacity="1" /><text x="216" y="243" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="rgba(244,236,221,0.72)" text-anchor="middle" opacity="1">5</text><line x1="18" y1="886" x2="246" y2="886" stroke="rgba(255,255,255,0.09)" stroke-width="1" opacity="1"/><rect x="24" y="904" width="38" height="38" rx="12" fill="url(#goldGrad)" stroke="none" stroke-width="1" opacity="1" /><text x="43" y="928" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" fill="#2b2218" text-anchor="middle" opacity="1">A</text><text x="72" y="920" font-family="Arial, Helvetica, sans-serif" font-size="13.5" font-weight="700" fill="#fff8eb" text-anchor="start" opacity="1">admin</text><text x="72" y="937" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="400" fill="rgba(244,236,221,0.55)" text-anchor="start" opacity="1">Администратор</text><rect x="18" y="958" width="228" height="30" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.13)" stroke-width="1" opacity="1" /><text x="132" y="978" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="600" fill="rgba(244,236,221,0.8)" text-anchor="middle" opacity="1">Выйти</text>
+<rect x="264" y="0" width="1336" height="1000" rx="0" fill="url(#goldGlow)" stroke="none" stroke-width="1" opacity="1" />
+<rect x="264" y="0" width="1336" height="92" rx="0" fill="rgba(245,240,230,0.92)" stroke="none" stroke-width="1" opacity="1" /><line x1="264" y1="91" x2="1600" y2="91" stroke="#ddd0bb" stroke-width="1" opacity="1"/><text x="296" y="40" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Заявки клиентов</text><text x="296" y="62" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#8d8372" text-anchor="start" opacity="1">Все обращения, поступившие через сайт</text><rect x="1262" y="28" width="132" height="36" rx="11" fill="url(#primaryBtn)" stroke="none" stroke-width="1" opacity="1" /><text x="1328" y="51" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="800" fill="#241b10" text-anchor="middle" opacity="1">Статистика</text><rect x="1404" y="28" width="110" height="36" rx="11" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" /><text x="1459" y="51" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Открыть сайт</text><rect x="1524" y="28" width="60" height="36" rx="11" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" /><text x="1554" y="51" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Обновить</text>
+<rect x="296" y="112" width="203" height="74" rx="15" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="312" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.4">ВСЕГО ЗАЯВОК</text>
+<text x="312" y="166" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">10</text>
+<rect x="509" y="112" width="203" height="74" rx="15" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="525" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.4">ГОРЯЧИЕ</text>
+<text x="525" y="166" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#b5522e" text-anchor="start" opacity="1">4</text>
+<rect x="722" y="112" width="203" height="74" rx="15" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="738" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.4">ТЁПЛЫЕ</text>
+<text x="738" y="166" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#96753f" text-anchor="start" opacity="1">3</text>
+<rect x="935" y="112" width="203" height="74" rx="15" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="951" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.4">ХОЛОДНЫЕ</text>
+<text x="951" y="166" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#55718c" text-anchor="start" opacity="1">3</text>
+<rect x="1148" y="112" width="203" height="74" rx="15" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="1164" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.4">СРОЧНЫЕ</text>
+<text x="1164" y="166" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">4</text>
+<rect x="1361" y="112" width="203" height="74" rx="15" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="1377" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.4">НУЖЕН МЕНЕДЖЕР</text>
+<text x="1377" y="166" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">5</text>
+<rect x="296" y="204" width="1272" height="770" rx="20" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" filter="url(#cardShadow)"/>
+<text x="320" y="240" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Заявки клиентов</text>
+<text x="320" y="260" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#8d8372" text-anchor="start" opacity="1">Найдено: 10 из 10</text>
+<rect x="1040" y="224" width="220" height="34" rx="11" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1054" y="246" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#a49885" text-anchor="start" opacity="1">Поиск: имя, телефон, услуга…</text>
+<rect x="1270" y="224" width="120" height="34" rx="11" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1282" y="246" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">Все температуры</text>
+<text x="1376" y="246" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#8d8372" text-anchor="start" opacity="1">▾</text>
+<rect x="1400" y="224" width="96" height="34" rx="11" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1412" y="246" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">За всё время</text>
+<rect x="1506" y="224" width="62" height="34" rx="11" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1537" y="246" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">CSV</text>
+<rect x="316" y="286" width="1232" height="672" rx="14" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<rect x="316" y="286" width="1232" height="36" rx="14" fill="#fbf8f2" stroke="none" stroke-width="1" opacity="1" />
+<text x="332" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">ДАТА</text>
+<text x="438" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">КЛИЕНТ</text>
+<text x="580" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">ТЕМПЕРАТУРА</text>
+<text x="690" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">СРОЧНОСТЬ</text>
+<text x="782" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">УСЛУГА</text>
+<text x="964" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">БЮДЖЕТ</text>
+<text x="1052" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">ОТДЕЛ И МЕНЕДЖЕР</text>
+<text x="1264" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="start" opacity="1" letter-spacing="0.5">КОНТАКТЫ</text>
+<text x="1528" y="309" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="800" fill="#8d8372" text-anchor="end" opacity="1" letter-spacing="0.5">ДЕЙСТВИЯ</text>
+<line x1="316" y1="322" x2="1548" y2="322" stroke="#e6dccb" stroke-width="1" opacity="1"/>
+<rect x="317" y="330" width="1230" height="54" rx="0" fill="#fffdf9" stroke="none" stroke-width="1" opacity="1" />
+<line x1="316" y1="384" x2="1548" y2="384" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="352" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:32</text>
+<text x="438" y="352" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Алексей Морозов</text>
+<rect x="580" y="344" width="96" height="23" rx="11.5" fill="#fbe8e0" stroke="rgba(176,63,37,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="355.5" r="3.5" fill="#b03f25" opacity="1" /><text x="599" y="359.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#b03f25" text-anchor="start" opacity="1">Горячий 100</text>
+<rect x="690" y="344" width="56" height="23" rx="11.5" fill="#fbe4e0" stroke="none" stroke-width="1" opacity="1" /><text x="718.0" y="359.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#a63a27" text-anchor="middle" opacity="1">Срочная</text>
+<text x="782" y="352" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Полировка кузова автомобиля</text>
+<text x="964" y="352" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">600 000 ₽</text>
+<text x="1052" y="352" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Корпоративный отдел</text>
+<rect x="1052" y="357" width="112" height="17" rx="8" fill="#eaf4ec" stroke="none" stroke-width="1" opacity="1" />
+<text x="1108" y="369" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="800" fill="#3f7a52" text-anchor="middle" opacity="1">Персональный менеджер</text>
+<text x="1264" y="351" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (926) 123-45-67</text>
+<text x="1264" y="368" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">a.morozov@citytaxi.ru</text>
+<rect x="1458" y="345" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="361" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="345" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="361" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<rect x="317" y="384" width="1230" height="54" rx="0" fill="#fdfbf7" stroke="none" stroke-width="1" opacity="1" />
+<line x1="316" y1="438" x2="1548" y2="438" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="406" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:31</text>
+<text x="438" y="406" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Игорь Смирнов</text>
+<rect x="580" y="398" width="90" height="23" rx="11.5" fill="#fbe8e0" stroke="rgba(176,63,37,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="409.5" r="3.5" fill="#b03f25" opacity="1" /><text x="599" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#b03f25" text-anchor="start" opacity="1">Горячий 97</text>
+<rect x="690" y="398" width="56" height="23" rx="11.5" fill="#fbe4e0" stroke="none" stroke-width="1" opacity="1" /><text x="718.0" y="413.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#a63a27" text-anchor="middle" opacity="1">Срочная</text>
+<text x="782" y="406" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Керамическое покрытие кузова</text>
+<text x="964" y="406" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">250 000 ₽</text>
+<text x="1052" y="406" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Корпоративный отдел</text>
+<rect x="1052" y="411" width="112" height="17" rx="8" fill="#eaf4ec" stroke="none" stroke-width="1" opacity="1" />
+<text x="1108" y="423" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="800" fill="#3f7a52" text-anchor="middle" opacity="1">Персональный менеджер</text>
+<text x="1264" y="405" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (916) 204-18-77</text>
+<text x="1264" y="422" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">i.smirnov@avtoprofit.ru</text>
+<rect x="1458" y="399" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="415" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="399" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="415" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<line x1="316" y1="492" x2="1548" y2="492" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="460" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:30</text>
+<text x="438" y="460" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Никита Волков</text>
+<rect x="580" y="452" width="90" height="23" rx="11.5" fill="#fbe8e0" stroke="rgba(176,63,37,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="463.5" r="3.5" fill="#b03f25" opacity="1" /><text x="599" y="467.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#b03f25" text-anchor="start" opacity="1">Горячий 87</text>
+<rect x="690" y="452" width="56" height="23" rx="11.5" fill="#fbe4e0" stroke="none" stroke-width="1" opacity="1" /><text x="718.0" y="467.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#a63a27" text-anchor="middle" opacity="1">Срочная</text>
+<text x="782" y="460" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Покраска автомобиля</text>
+<text x="964" y="460" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">120 000 ₽</text>
+<text x="1052" y="460" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Премиум-отдел детейлинга</text>
+<rect x="1052" y="465" width="112" height="17" rx="8" fill="#eaf4ec" stroke="none" stroke-width="1" opacity="1" />
+<text x="1108" y="477" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="800" fill="#3f7a52" text-anchor="middle" opacity="1">Персональный менеджер</text>
+<text x="1264" y="459" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (903) 555-01-01</text>
+<text x="1264" y="476" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">n.volkov@premiumauto.ru</text>
+<rect x="1458" y="453" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="469" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="453" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="469" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<rect x="317" y="492" width="1230" height="54" rx="0" fill="#fdfbf7" stroke="none" stroke-width="1" opacity="1" />
+<line x1="316" y1="546" x2="1548" y2="546" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="514" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:29</text>
+<text x="438" y="514" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Ольга Кузнецова</text>
+<rect x="580" y="506" width="90" height="23" rx="11.5" fill="#fbe8e0" stroke="rgba(176,63,37,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="517.5" r="3.5" fill="#b03f25" opacity="1" /><text x="599" y="521.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#b03f25" text-anchor="start" opacity="1">Горячий 85</text>
+<rect x="690" y="506" width="56" height="23" rx="11.5" fill="#fbe4e0" stroke="none" stroke-width="1" opacity="1" /><text x="718.0" y="521.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#a63a27" text-anchor="middle" opacity="1">Срочная</text>
+<text x="782" y="514" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Химчистка салона автомобиля</text>
+<text x="964" y="514" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">35 000 ₽</text>
+<text x="1052" y="514" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Отдел срочных заказов</text>
+<rect x="1052" y="519" width="112" height="17" rx="8" fill="#eaf4ec" stroke="none" stroke-width="1" opacity="1" />
+<text x="1108" y="531" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="800" fill="#3f7a52" text-anchor="middle" opacity="1">Персональный менеджер</text>
+<text x="1264" y="513" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (905) 123-45-67</text>
+<text x="1264" y="530" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">o.kuznetsova@detailpartner.ru</text>
+<rect x="1458" y="507" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="523" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="507" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="523" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<line x1="316" y1="600" x2="1548" y2="600" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="568" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:28</text>
+<text x="438" y="568" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Дмитрий Орлов</text>
+<rect x="580" y="560" width="84" height="23" rx="11.5" fill="#fbf1dc" stroke="rgba(193,154,91,0.42)" stroke-width="1" opacity="1" /><circle cx="591" cy="571.5" r="3.5" fill="#8d6a2f" opacity="1" /><text x="599" y="575.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#8d6a2f" text-anchor="start" opacity="1">Тёплый 62</text>
+<rect x="690" y="560" width="56" height="23" rx="11.5" fill="#f7edd4" stroke="none" stroke-width="1" opacity="1" /><text x="718.0" y="575.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#89652a" text-anchor="middle" opacity="1">Средняя</text>
+<text x="782" y="568" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Керамическое покрытие кузова</text>
+<text x="964" y="568" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">100 000 ₽</text>
+<text x="1052" y="568" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Премиум-отдел детейлинга</text>
+<rect x="1052" y="573" width="112" height="17" rx="8" fill="#eaf4ec" stroke="none" stroke-width="1" opacity="1" />
+<text x="1108" y="585" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="800" fill="#3f7a52" text-anchor="middle" opacity="1">Персональный менеджер</text>
+<text x="1264" y="567" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (900) 111-22-33</text>
+<text x="1264" y="584" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">d.orlov@mail.ru</text>
+<rect x="1458" y="561" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="577" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="561" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="577" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<rect x="317" y="600" width="1230" height="54" rx="0" fill="#fdfbf7" stroke="none" stroke-width="1" opacity="1" />
+<line x1="316" y1="654" x2="1548" y2="654" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="622" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:27</text>
+<text x="438" y="622" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Анна Белова</text>
+<rect x="580" y="614" width="84" height="23" rx="11.5" fill="#fbf1dc" stroke="rgba(193,154,91,0.42)" stroke-width="1" opacity="1" /><circle cx="591" cy="625.5" r="3.5" fill="#8d6a2f" opacity="1" /><text x="599" y="629.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#8d6a2f" text-anchor="start" opacity="1">Тёплый 57</text>
+<rect x="690" y="614" width="56" height="23" rx="11.5" fill="#f7edd4" stroke="none" stroke-width="1" opacity="1" /><text x="718.0" y="629.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#89652a" text-anchor="middle" opacity="1">Средняя</text>
+<text x="782" y="622" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Полировка кузова автомобиля</text>
+<text x="964" y="622" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">25 000 ₽</text>
+<text x="1052" y="622" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Отдел детейлинга</text>
+<rect x="1052" y="627" width="112" height="17" rx="8" fill="#eaf4ec" stroke="none" stroke-width="1" opacity="1" />
+<text x="1108" y="639" font-family="Arial, Helvetica, sans-serif" font-size="8.5" font-weight="800" fill="#3f7a52" text-anchor="middle" opacity="1">Персональный менеджер</text>
+<text x="1264" y="621" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (999) 888-77-66</text>
+<text x="1264" y="638" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">admin@carwash-lux.ru</text>
+<rect x="1458" y="615" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="631" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="615" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="631" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<line x1="316" y1="708" x2="1548" y2="708" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:26</text>
+<text x="438" y="676" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Сергей Лебедев</text>
+<rect x="580" y="668" width="84" height="23" rx="11.5" fill="#fbf1dc" stroke="rgba(193,154,91,0.42)" stroke-width="1" opacity="1" /><circle cx="591" cy="679.5" r="3.5" fill="#8d6a2f" opacity="1" /><text x="599" y="683.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#8d6a2f" text-anchor="start" opacity="1">Тёплый 41</text>
+<rect x="690" y="668" width="74" height="23" rx="11.5" fill="#eef0ee" stroke="none" stroke-width="1" opacity="1" /><text x="727.0" y="683.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#6c766c" text-anchor="middle" opacity="1">Не срочная</text>
+<text x="782" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Химчистка салона автомобиля</text>
+<text x="964" y="676" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">60 000 ₽</text>
+<text x="1052" y="676" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Отдел детейлинга</text>
+<text x="1264" y="675" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (900) 222-33-44</text>
+<text x="1264" y="692" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">manager@service-auto.ru</text>
+<rect x="1458" y="669" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="685" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="669" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="685" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<rect x="317" y="708" width="1230" height="54" rx="0" fill="#fdfbf7" stroke="none" stroke-width="1" opacity="1" />
+<line x1="316" y1="762" x2="1548" y2="762" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="730" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:25</text>
+<text x="438" y="730" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Максим Зайцев</text>
+<rect x="580" y="722" width="96" height="23" rx="11.5" fill="#eaf0f6" stroke="rgba(79,109,136,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="733.5" r="3.5" fill="#4f6d88" opacity="1" /><text x="599" y="737.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#4f6d88" text-anchor="start" opacity="1">Холодный 24</text>
+<rect x="690" y="722" width="74" height="23" rx="11.5" fill="#eef0ee" stroke="none" stroke-width="1" opacity="1" /><text x="727.0" y="737.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#6c766c" text-anchor="middle" opacity="1">Не срочная</text>
+<text x="782" y="730" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Химчистка салона автомобиля</text>
+<text x="964" y="730" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">10 000 ₽</text>
+<text x="1052" y="730" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Отдел клиентского сервиса</text>
+<text x="1264" y="729" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">+7 (900) 333-44-55</text>
+<rect x="1458" y="723" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="739" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="723" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="739" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<line x1="316" y1="816" x2="1548" y2="816" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="784" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:24</text>
+<text x="438" y="784" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Екатерина Новикова</text>
+<rect x="580" y="776" width="96" height="23" rx="11.5" fill="#eaf0f6" stroke="rgba(79,109,136,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="787.5" r="3.5" fill="#4f6d88" opacity="1" /><text x="599" y="791.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#4f6d88" text-anchor="start" opacity="1">Холодный 21</text>
+<rect x="690" y="776" width="74" height="23" rx="11.5" fill="#eef0ee" stroke="none" stroke-width="1" opacity="1" /><text x="727.0" y="791.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#6c766c" text-anchor="middle" opacity="1">Не срочная</text>
+<text x="782" y="784" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Полировка фар</text>
+<text x="964" y="784" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">5 000 ₽</text>
+<text x="1052" y="784" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Отдел клиентского сервиса</text>
+<text x="1264" y="800" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">ekaterina.novikova@mail.ru</text>
+<rect x="1458" y="777" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="793" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="777" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="793" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+<rect x="317" y="816" width="1230" height="54" rx="0" fill="#fdfbf7" stroke="none" stroke-width="1" opacity="1" />
+<line x1="316" y1="870" x2="1548" y2="870" stroke="#f0e9dc" stroke-width="1" opacity="1"/>
+<text x="332" y="838" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="600" fill="#5d5343" text-anchor="start" opacity="1">19.12.2026 · 14:23</text>
+<text x="438" y="838" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="800" fill="#2c2418" text-anchor="start" opacity="1">Виктория Павлова</text>
+<rect x="580" y="830" width="96" height="23" rx="11.5" fill="#eaf0f6" stroke="rgba(79,109,136,0.25)" stroke-width="1" opacity="1" /><circle cx="591" cy="841.5" r="3.5" fill="#4f6d88" opacity="1" /><text x="599" y="845.5" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="800" fill="#4f6d88" text-anchor="start" opacity="1">Холодный 21</text>
+<rect x="690" y="830" width="74" height="23" rx="11.5" fill="#eef0ee" stroke="none" stroke-width="1" opacity="1" /><text x="727.0" y="845.5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#6c766c" text-anchor="middle" opacity="1">Не срочная</text>
+<text x="782" y="838" font-family="Arial, Helvetica, sans-serif" font-size="10.4" font-weight="600" fill="#2c2418" text-anchor="start" opacity="1">Полировка кузова автомобиля</text>
+<text x="964" y="838" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">8 000 ₽</text>
+<text x="1052" y="838" font-family="Arial, Helvetica, sans-serif" font-size="10.8" font-weight="700" fill="#2c2418" text-anchor="start" opacity="1">Отдел клиентского сервиса</text>
+<text x="1264" y="854" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="600" fill="#96753f" text-anchor="start" opacity="1">v.pavlova@mail.ru</text>
+<rect x="1458" y="831" width="58" height="24" rx="9" fill="#ffffff" stroke="#d5c5aa" stroke-width="1" opacity="1" />
+<text x="1487" y="847" font-family="Arial, Helvetica, sans-serif" font-size="8.8" font-weight="700" fill="#5d5343" text-anchor="middle" opacity="1">Подробнее</text>
+<rect x="1522" y="831" width="22" height="24" rx="8" fill="#ffffff" stroke="#e6dccb" stroke-width="1" opacity="1" />
+<text x="1533" y="847" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="700" fill="#bd5540" text-anchor="middle" opacity="1">✕</text>
+</svg>

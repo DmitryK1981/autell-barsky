@@ -11,14 +11,24 @@ if [[ ! -f .env ]]; then
   pgadmin_password="$(openssl rand -base64 24 | tr -d '\n' | tr '/+' '_-')"
   registry_password="$(openssl rand -base64 24 | tr -d '\n' | tr '/+' '_-')"
   admin_api_token="$(openssl rand -hex 32)"
+  jwt_secret="$(openssl rand -hex 32)"
   sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=${postgres_password}/" .env
   sed -i "s/^PGADMIN_PASSWORD=.*/PGADMIN_PASSWORD=${pgadmin_password}/" .env
   sed -i "s/^REGISTRY_PASSWORD=.*/REGISTRY_PASSWORD=${registry_password}/" .env
   sed -i "s/^ADMIN_API_TOKEN=.*/ADMIN_API_TOKEN=${admin_api_token}/" .env
+  sed -i "s/^JWT_SECRET=.*/JWT_SECRET=${jwt_secret}/" .env
 fi
 
 if ! grep -q '^ADMIN_API_TOKEN=.\+' .env; then
   printf '\nADMIN_API_TOKEN=%s\n' "$(openssl rand -hex 32)" >> .env
+fi
+
+if ! grep -q '^JWT_SECRET=.\+' .env; then
+  printf '\nJWT_SECRET=%s\n' "$(openssl rand -hex 32)" >> .env
+fi
+
+if ! grep -q '^JWT_EXPIRE_MINUTES=.\+' .env; then
+  printf '\nJWT_EXPIRE_MINUTES=720\n' >> .env
 fi
 
 set -a

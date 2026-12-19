@@ -96,3 +96,105 @@ export function createMetricsTracker() {
     },
   }
 }
+
+
+function createSessionId() {
+  try {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID()
+    }
+  } catch {
+    // ignore
+  }
+  return `s-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`
+}
+
+function getClickLabel(element) {
+  const explicit = element.getAttribute('data-metrics-label')
+  if (explicit && explicit.trim()) return explicit.trim().slice(0, 120)
+  const aria = element.getAttribute('aria-label')
+  if (aria && aria.trim()) return aria.trim().slice(0, 120)
+  if (element.tagName === 'INPUT') {
+    const value = element.getAttribute('value')
+    if (value && value.trim()) return value.trim().slice(0, 120)
+  }
+  const text = (element.innerText || element.textContent || '').replace(/\s+/g, ' ').trim()
+  if (text) return text.slice(0, 120)
+  const tag = element.tagName.toLowerCase()
+  return element.id ? `${tag}#${element.id}` : tag
+}
+
+export function startBehaviorMetrics() {
+  const startTime = Date.now()
+  const sessionId = createSessionId()
+  const clickCounts = {}
+  const cursorPositions = []
+  let lastCursor = { x: 0, y: 0 }
+  let stopped = false
+
+  const updateCursor = (event) => {
+    if (typeof event.clientX === 'number' && typeof event.clientY === 'number') {
+      lastCursor = { x: Math.round(event.clientX), y: Math.round(event.clientY) }
+    }
+  }
+  const updateTouch = (event) => {
+    const touch = event.touches && event.touches[0]
+    if (touch) {
+      lastCursor = { x: Math.round(touch.clientX), y: Math.round(touch.clientY) }
+    }
+  }
+  const onClick = (event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest('button, a, [role="button"], input[type="button"], input[type="submit"], input[type="reset"]')
+      : null
+    if (!target) return
+    const label = getClickLabel(target)
+    clickCounts[label] = (clickCounts[label] || 0) + 1
+  }
+
+  window.addEventListener('pointermove', updateCursor, { passive: true })
+  window.addEventListener('mousemove', updateCursor, { passive: true })
+  window.addEventListener('touchmove', updateTouch, { passive: true })
+  document.addEventListener('click', onClick, true)
+
+  const sendMetrics = () => {
+    if (stopped) return
+    const elapsed = Math.max(0, Math.round((Date.now() - startTime) / 1000))
+    cursorPositions.push({
+      x: lastCursor.x,
+      y: lastCursor.y,
+      t: elapsed,
+      w: window.innerWidth,
+      h: window.innerHeight,
+    })
+    if (cursorPositions.length > 3600) cursorPositions.shift()
+
+    const payload = {
+      application_id: 0,
+      time_on_page: elapsed,
+      buttons_clicked: JSON.stringify(clickCounts),
+      cursor_positions: JSON.stringify(cursorPositions),
+      return_frequency: 0,
+    }
+
+    fetch('/api/behavior-metrics/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Metrics-Session': sessionId,
+      },
+      body: JSON.stringify(payload),
+    }).catch(() => {})
+  }
+
+  const timer = window.setInterval(sendMetrics, 1000)
+
+  return () => {
+    stopped = true
+    window.clearInterval(timer)
+    window.removeEventListener('pointermove', updateCursor)
+    window.removeEventListener('mousemove', updateCursor)
+    window.removeEventListener('touchmove', updateTouch)
+    document.removeEventListener('click', onClick, true)
+  }
+}

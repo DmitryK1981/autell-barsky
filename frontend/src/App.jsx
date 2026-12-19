@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { createMetricsTracker } from './metrics.js'
+import { createMetricsTracker, startBehaviorMetrics } from './metrics.js'
 
 const DEFAULT_CONTACTS = ['Телефон', 'WhatsApp', 'Telegram', 'Email']
 const DEFAULT_SERVICES = [
@@ -70,6 +70,13 @@ const cleanList = (list) => {
 
 const formatMoney = (value) => new Intl.NumberFormat('ru-RU').format(Math.round(value || 0))
 
+const buildBudgetPresets = (budgetMin, budgetMax, budgetStep) =>
+  [0.25, 0.5, 0.75, 1].map((part) => {
+    const value =
+      Math.round((budgetMin + (budgetMax - budgetMin) * part) / budgetStep) * budgetStep
+    return `${formatMoney(value)} ₽`
+  })
+
 function normaliseConfig(raw) {
   const source = raw && typeof raw === 'object' ? raw : DEFAULT_RAW_CONFIG
   const services = cleanList(source.services)
@@ -77,21 +84,43 @@ function normaliseConfig(raw) {
   const maxRaw = Number(source.budget_max)
   const stepRaw = Number(source.budget_step)
 
-  const budgetMin = Number.isFinite(minRaw) ? minRaw : 0
+  const budgetMin = Number.isFinite(minRaw) && minRaw >= 0 ? minRaw : 0
   const budgetMax = Number.isFinite(maxRaw) && maxRaw > budgetMin ? maxRaw : budgetMin + 150000
   const budgetStep = Number.isFinite(stepRaw) && stepRaw > 0 ? stepRaw : 1000
 
   let budgetPresets = cleanList(source.budget_presets)
   if (!budgetPresets.length) {
-    budgetPresets = [0.25, 0.5, 0.75, 1].map((part) => {
-      const value =
-        Math.round((budgetMin + (budgetMax - budgetMin) * part) / budgetStep) * budgetStep
-      return `${formatMoney(value)} ₽`
-    })
+    budgetPresets = buildBudgetPresets(budgetMin, budgetMax, budgetStep)
   }
 
   let contactMethods = cleanList(source.contact_methods)
   if (!contactMethods.length) contactMethods = DEFAULT_CONTACTS
+
+  const serviceDetails = {}
+  const detailsSource = Array.isArray(source.service_details) ? source.service_details : []
+  for (const item of detailsSource) {
+    if (!item || typeof item !== 'object') continue
+    const name = (typeof item.name === 'string' ? item.name : toText(item)).trim()
+    if (!name) continue
+    const sMinRaw = Number(item.budget_min)
+    const sMaxRaw = Number(item.budget_max)
+    const sStepRaw = Number(item.budget_step)
+    const sMin = Number.isFinite(sMinRaw) && sMinRaw >= 0 ? sMinRaw : budgetMin
+    const sMax =
+      Number.isFinite(sMaxRaw) && sMaxRaw > sMin ? sMaxRaw : Math.max(budgetMax, sMin + budgetStep)
+    const sStep = Number.isFinite(sStepRaw) && sStepRaw > 0 ? sStepRaw : budgetStep
+    let sPresets = cleanList(item.budget_presets)
+    if (!sPresets.length) sPresets = buildBudgetPresets(sMin, sMax, sStep)
+    let sContacts = cleanList(item.contact_methods)
+    if (!sContacts.length) sContacts = contactMethods
+    serviceDetails[name] = {
+      budgetMin: sMin,
+      budgetMax: sMax,
+      budgetStep: sStep,
+      budgetPresets: sPresets,
+      contactMethods: sContacts,
+    }
+  }
 
   return {
     services: services.length ? services : DEFAULT_SERVICES,
@@ -100,6 +129,7 @@ function normaliseConfig(raw) {
     budgetStep,
     budgetPresets,
     contactMethods,
+    serviceDetails,
   }
 }
 
@@ -183,32 +213,44 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    let cancelled = false
-    fetch('/api/admin/config')
-      .then((response) => {
-        if (!response.ok) throw new Error(`HTTP ${response.status}`)
-        return response.json()
-      })
-      .then((data) => {
-        if (!cancelled) setConfig(normaliseConfig(data))
-      })
-      .catch(() => {
-        if (!cancelled) setConfig(normaliseConfig(null))
-      })
-    return () => {
-      cancelled = true
-    }
+    const stopBehaviorMetrics = startBehaviorMetrics()
+    return stopBehaviorMetrics
+  }, [])
+
+  const loadConfig = useCallback(async () => {
+    const response = await fetch('/api/admin/config', { cache: 'no-store' })
+    if (!response.ok) throw new Error(`HTTP ${response.status}`)
+    const data = await response.json()
+    setConfig(normaliseConfig(data))
   }, [])
 
   useEffect(() => {
+    let cancelled = false
+    loadConfig().catch(() => {
+      if (!cancelled) setConfig(normaliseConfig(null))
+    })
+    const handleFocus = () => {
+      loadConfig().catch(() => {})
+    }
+    window.addEventListener('focus', handleFocus)
+    return () => {
+      cancelled = true
+      window.removeEventListener('focus', handleFocus)
+    }
+  }, [loadConfig])
+
+  const activeServiceConfig = config.serviceDetails?.[form.interested_product]
+  const budgetMin = activeServiceConfig?.budgetMin ?? config.budgetMin
+  const budgetMax = activeServiceConfig?.budgetMax ?? config.budgetMax
+  const budgetStep = activeServiceConfig?.budgetStep ?? config.budgetStep
+  const budgetPresets = activeServiceConfig?.budgetPresets ?? config.budgetPresets
+  const contactMethods = activeServiceConfig?.contactMethods ?? config.contactMethods
+
+  useEffect(() => {
     const midpoint =
-      config.budgetMin +
-      Math.round((config.budgetMax - config.budgetMin) / 2 / config.budgetStep) *
-        config.budgetStep
-    setSliderValue(
-      Math.min(config.budgetMax, Math.max(config.budgetMin, midpoint)),
-    )
-  }, [config])
+      budgetMin + Math.round((budgetMax - budgetMin) / 2 / budgetStep) * budgetStep
+    setSliderValue(Math.min(budgetMax, Math.max(budgetMin, midpoint)))
+  }, [budgetMin, budgetMax, budgetStep])
 
   const budgetText = useMemo(
     () => selectedPreset ?? `${formatMoney(sliderValue)} ₽`,
@@ -231,14 +273,16 @@ export default function App() {
 
   const handleServiceSelect = (service) => {
     setField('interested_product', service)
+    setSelectedPreset(null)
     trackClick(`Услуга: ${service}`)
+    loadConfig().catch(() => {})
   }
 
   const handlePresetSelect = (preset) => {
     setSelectedPreset(preset)
     const numeric = parsePresetNumber(preset)
     if (Number.isFinite(numeric) && numeric >= 0) {
-      setSliderValue(Math.min(config.budgetMax, Math.max(config.budgetMin, numeric)))
+      setSliderValue(Math.min(budgetMax, Math.max(budgetMin, numeric)))
     }
     trackClick(`Бюджет: ${preset}`)
   }
@@ -314,16 +358,14 @@ export default function App() {
     setSubmitError('')
     setSubmitted(false)
     const midpoint =
-      config.budgetMin +
-      Math.round((config.budgetMax - config.budgetMin) / 2 / config.budgetStep) *
-        config.budgetStep
-    setSliderValue(Math.min(config.budgetMax, Math.max(config.budgetMin, midpoint)))
+      budgetMin + Math.round((budgetMax - budgetMin) / 2 / budgetStep) * budgetStep
+    setSliderValue(Math.min(budgetMax, Math.max(budgetMin, midpoint)))
     trackerRef.current?.reset()
   }
 
   const sliderPercent =
-    config.budgetMax > config.budgetMin
-      ? ((sliderValue - config.budgetMin) / (config.budgetMax - config.budgetMin)) * 100
+    budgetMax > budgetMin
+      ? ((sliderValue - budgetMin) / (budgetMax - budgetMin)) * 100
       : 100
 
   return (
@@ -596,9 +638,9 @@ export default function App() {
                   <input
                     type="range"
                     className="budget-range"
-                    min={config.budgetMin}
-                    max={config.budgetMax}
-                    step={config.budgetStep}
+                    min={budgetMin}
+                    max={budgetMax}
+                    step={budgetStep}
                     value={sliderValue}
                     aria-label="Бюджет"
                     style={{
@@ -610,12 +652,12 @@ export default function App() {
                     }}
                   />
                   <div className="budget-bounds">
-                    <span>{formatMoney(config.budgetMin)} ₽</span>
-                    <span>{formatMoney(config.budgetMax)} ₽</span>
+                    <span>{formatMoney(budgetMin)} ₽</span>
+                    <span>{formatMoney(budgetMax)} ₽</span>
                   </div>
-                  {config.budgetPresets.length > 0 && (
+                  {budgetPresets.length > 0 && (
                     <div className="chip-row">
-                      {config.budgetPresets.map((preset) => (
+                      {budgetPresets.map((preset) => (
                         <button
                           type="button"
                           key={preset}
@@ -706,7 +748,7 @@ export default function App() {
                     className="field-span-2"
                   >
                     <div className="chip-row" role="group" aria-label="Способ связи">
-                      {config.contactMethods.map((method) => (
+                      {contactMethods.map((method) => (
                         <button
                           type="button"
                           key={method}

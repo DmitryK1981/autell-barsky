@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.security import require_admin_token
+from app.core.deps import require_admin_access
 from app.models.metrics import (
     LeadMetricsCreate,
     LeadMetricsOut,
@@ -17,7 +17,7 @@ router = APIRouter(prefix="/metrics", tags=["Метрики"])
 def create_metrics(
     data: LeadMetricsCreate,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     if data.lead_id is None:
         raise HTTPException(status_code=422, detail="lead_id is required")
@@ -31,7 +31,7 @@ def list_metrics(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=1000),
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     return MetricsCRUD.list(db, skip, limit)
 
@@ -40,7 +40,7 @@ def list_metrics(
 def get_metrics(
     lead_id: int,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     metrics = MetricsCRUD.get(db, lead_id)
     if metrics is None:
@@ -53,7 +53,7 @@ def update_metrics(
     lead_id: int,
     data: LeadMetricsUpdate,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     metrics = MetricsCRUD.get(db, lead_id)
     if metrics is None:
@@ -65,7 +65,7 @@ def update_metrics(
 def delete_metrics(
     lead_id: int,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     metrics = MetricsCRUD.get(db, lead_id)
     if metrics is None:

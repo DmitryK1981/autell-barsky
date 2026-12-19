@@ -1,9 +1,12 @@
+from typing import Any
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.core.security import require_admin_token
+from app.core.deps import require_admin_access
+from app.core.lead_scoring import analyze_lead
 from app.models.lead import (
     LeadApplicationCreate,
     LeadApplicationOut,
@@ -13,6 +16,15 @@ from app.models.lead import (
 from app.models.metrics import LeadMetricsCreate, LeadMetricsOut, MetricsCRUD
 
 router = APIRouter(prefix="/leads", tags=["Заявки"])
+
+
+class LeadAnalyzedOut(LeadApplicationOut):
+    analysis: dict[str, Any] = Field(default_factory=dict)
+
+
+def _enrich_lead(lead) -> LeadAnalyzedOut:
+    base = LeadApplicationOut.model_validate(lead)
+    return LeadAnalyzedOut(**base.model_dump(), analysis=analyze_lead(lead))
 
 
 class LeadSubmission(LeadApplicationCreate):
@@ -53,51 +65,59 @@ def create_submission(data: LeadSubmission, db: Session = Depends(get_db)):
 def create_lead(
     data: LeadApplicationCreate,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     return LeadCRUD.create(db, data)
 
 
-@router.get("", response_model=list[LeadApplicationOut])
+@router.get("", response_model=list[LeadAnalyzedOut])
 def list_leads(
     skip: int = Query(default=0, ge=0),
     limit: int = Query(default=100, ge=1, le=1000),
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
-    return LeadCRUD.list(db, skip, limit)
+    leads = [_enrich_lead(item) for item in LeadCRUD.list(db, skip, limit)]
+    leads.sort(
+        key=lambda item: (
+            item.analysis.get("priority_score", 0),
+            item.created_at.timestamp() if item.created_at else 0,
+        ),
+        reverse=True,
+    )
+    return leads
 
 
-@router.get("/{lead_id}", response_model=LeadApplicationOut)
+@router.get("/{lead_id}", response_model=LeadAnalyzedOut)
 def get_lead(
     lead_id: int,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     lead = LeadCRUD.get(db, lead_id)
     if lead is None:
         raise HTTPException(status_code=404, detail="Lead not found")
-    return lead
+    return _enrich_lead(lead)
 
 
-@router.put("/{lead_id}", response_model=LeadApplicationOut)
+@router.put("/{lead_id}", response_model=LeadAnalyzedOut)
 def update_lead(
     lead_id: int,
     data: LeadApplicationUpdate,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     lead = LeadCRUD.get(db, lead_id)
     if lead is None:
         raise HTTPException(status_code=404, detail="Lead not found")
-    return LeadCRUD.update(db, lead, data)
+    return _enrich_lead(LeadCRUD.update(db, lead, data))
 
 
 @router.delete("/{lead_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_lead(
     lead_id: int,
     db: Session = Depends(get_db),
-    _: None = Depends(require_admin_token),
+    _: None = Depends(require_admin_access),
 ):
     lead = LeadCRUD.get(db, lead_id)
     if lead is None:
