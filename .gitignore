@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+certs/
+registry/auth/
+backups/
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.DS_Store
